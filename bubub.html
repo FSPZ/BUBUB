@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pesan Romantis 💖</title>
+<style>
+    body {
+        margin: 0;
+        font-family: 'Comic Sans MS', cursive;
+        background: linear-gradient(to bottom, #ffe6f0, #ffd6e7);
+        text-align: center;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+    .container {
+        padding: 20px;
+        max-width: 500px;
+    }
+    h1 { color: #ff4d88; font-size: 2em; }
+    input {
+        padding: 10px;
+        border-radius: 20px;
+        border: 1px solid #ccc;
+        width: 80%;
+        max-width: 300px;
+        font-size: 1em;
+        margin-bottom: 10px;
+    }
+    button {
+        background: #ff4d88;
+        border: none;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 20px;
+        margin-top: 10px;
+        cursor: pointer;
+        font-size: 1em;
+    }
+    #messageScreen {
+        display: none;
+        color: #ff1a66;
+        font-size: 1.2em;
+        padding: 0 15px;
+    }
+    #typewriter {
+        white-space: pre-line;
+        text-align: center;
+        line-height: 1.5em;
+        margin-top: 10px;
+    }
+    .foto {
+        width: 150px;
+        height: 150px;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 4px solid white;
+        margin-top: 10px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    .heart {
+        position: fixed;
+        animation: floatUp 6s linear forwards;
+    }
+    @keyframes floatUp {
+        0% {transform: translateY(100vh); opacity: 1;}
+        100% {transform: translateY(-10vh); opacity: 0;}
+    }
+    @media (max-width: 600px) {
+        h1 { font-size: 1.5em; }
+        input, button { font-size: 0.9em; }
+        #messageScreen { font-size: 1em; }
+    }
+</style>
+</head>
+<body>
+
+<div id="inputScreen" class="container">
+    <h1>Hai Sayang 💌</h1>
+    <p>Tulis namamu dan pilih fotomu</p>
+    <input type="text" id="namaInput" placeholder="Namamu..."><br>
+    <input type="file" id="fotoInput" accept="image/*"><br>
+    <button onclick="mulaiPesan()">Kirim</button>
+</div>
+
+<div id="messageScreen" class="container">
+    <img id="fotoTampil" class="foto" src="" alt="Foto Kamu">
+    <div id="typewriter"></div>
+</div>
+
+<script>
+function mulaiPesan() {
+    const nama = document.getElementById("namaInput").value.trim();
+    const fotoFile = document.getElementById("fotoInput").files[0];
+    
+    if (!nama || !fotoFile) {
+        alert("Isi nama dan pilih fotonya ya 😘");
+        return;
+    }
+
+    // Tampilkan foto
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        document.getElementById("fotoTampil").src = e.target.result;
+    }
+    reader.readAsDataURL(fotoFile);
+
+    // Ganti tampilan
+    document.getElementById("inputScreen").style.display = "none";
+    document.getElementById("messageScreen").style.display = "block";
+
+    // Kata-kata romantis
+   const messages = [
+    `Hai ${nama}... 💌`,
+    `Aku tuh punya rahasia kecil... 🤭`,
+    `Rahasia itu adalah... aku nggak pernah berhenti mikirin kamu 💭💖`,
+    `Kalau kamu senyum, dunia rasanya ikut senyum 🌎✨`,
+    `Dan kalau kamu sedih, aku pengen langsung jadi peluk paling hangat 🤗`,
+    `Pokoknya... ${nama}, kamu itu paket komplit: lucu, manis, gemesh, pinter, dan agak pendek sikit, hehehe 😘`
+];
+    let fullText = messages.join("\n\n");
+    typeWriter(fullText, 0);
+    efekHati();
+}
+
+function typeWriter(text, i) {
+    if (i < text.length) {
+        document.getElementById("typewriter").textContent += text.charAt(i);
+        setTimeout(() => typeWriter(text, i + 1), 50);
+    }
+}
+
+function efekHati() {
+    setInterval(() => {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.style.left = Math.random() * window.innerWidth + 'px';
+        heart.style.top = '100vh';
+        heart.style.fontSize = (15 + Math.random() * 25) + 'px';
+        heart.textContent = Math.random() > 0.5 ? '❤️' : '🌸';
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 6000);
+    }, 300);
+}
+</script>
+
+</body>
+</html>
